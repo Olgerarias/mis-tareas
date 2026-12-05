@@ -26,7 +26,7 @@ function DetalleTareaContenido() {
 
   if (!cargado) {
     return (
-      <p className="py-8 text-center text-sm text-slate-400">
+      <p className="texto-cargando">
         Cargando detalle de la tarea...
       </p>
     );
@@ -34,11 +34,11 @@ function DetalleTareaContenido() {
 
   if (!tarea) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center">
-        <h1 className="text-lg font-semibold text-slate-800">
+      <div className="estado-vacio">
+        <h1 className="estado-vacio-titulo">
           Tarea no encontrada
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p>
           Es posible que haya sido eliminada o que el enlace no sea válido.
         </p>
       </div>
@@ -46,40 +46,38 @@ function DetalleTareaContenido() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="detalle">
       <div>
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <span className="detalle-etiqueta">
           Detalle de tarea
         </span>
         <h1
-          className={`mt-1 text-2xl font-bold break-words ${
-            tarea.hecha ? "text-slate-400 line-through" : "text-slate-900"
+          className={`detalle-titulo ${
+            tarea.hecha ? "tarea-hecha" : ""
           }`}
         >
           {tarea.titulo}
         </h1>
       </div>
 
-      <div className="grid gap-4 rounded-xl border border-slate-100 bg-slate-50/80 p-4 sm:grid-cols-2">
-        <div className="flex items-start gap-3">
+      <div className="detalle-meta">
+        <div className="detalle-dato">
           {tarea.hecha ? (
             <FiCheckCircle
-              className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+              className="icono-md icono-exito"
               aria-hidden="true"
             />
           ) : (
             <FiClock
-              className="mt-0.5 h-5 w-5 shrink-0 text-amber-500"
+              className="icono-md icono-pendiente"
               aria-hidden="true"
             />
           )}
           <div>
-            <p className="text-xs font-medium text-slate-500">Estado</p>
+            <p className="detalle-dato-label">Estado</p>
             <span
-              className={`mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                tarea.hecha
-                  ? "bg-emerald-100 text-emerald-700"
-                  : "bg-amber-100 text-amber-700"
+              className={`badge ${
+                tarea.hecha ? "badge-hecha" : "badge-pendiente"
               }`}
             >
               {tarea.hecha ? "Hecha" : "Pendiente"}
@@ -87,16 +85,16 @@ function DetalleTareaContenido() {
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
+        <div className="detalle-dato">
           <FiCalendar
-            className="mt-0.5 h-5 w-5 shrink-0 text-indigo-500"
+            className="icono-md icono-primario"
             aria-hidden="true"
           />
           <div>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="detalle-dato-label">
               Fecha de creación
             </p>
-            <p className="mt-1 text-sm font-medium text-slate-800">
+            <p className="detalle-dato-valor">
               {fechaFormateada}
             </p>
           </div>
@@ -108,21 +106,18 @@ function DetalleTareaContenido() {
 
 export default function DetalleTareaPage() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-indigo-600"
-          >
-            <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
+    <main className="contenedor">
+      <div className="tarjeta">
+        <div className="detalle-volver">
+          <Link href="/" className="btn btn-secundario">
+            <FiArrowLeft className="icono-sm" aria-hidden="true" />
             <span>Volver</span>
           </Link>
         </div>
 
         <Suspense
           fallback={
-            <p className="py-8 text-center text-sm text-slate-400">
+            <p className="texto-cargando">
               Cargando detalle de la tarea...
             </p>
           }

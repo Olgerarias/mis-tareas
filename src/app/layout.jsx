@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "./global.css";
 import { TareasProvider } from "@/context/TareasContext";
 
 const geistSans = Geist({
@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Mis Tareas",
-  description: "Aplicación de lista de tareas hecha con Next.js, Context y Tailwind CSS",
+  description: "Aplicación de lista de tareas hecha con Next.js y Context",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-full bg-slate-100 text-slate-900 flex flex-col">
+      <body>
         <TareasProvider>{children}</TareasProvider>
       </body>
     </html>

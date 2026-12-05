@@ -50,24 +50,20 @@ export default function HomePage() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-10 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-sm sm:p-8">
-        <header className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
-            <FiCheckSquare className="h-6 w-6" aria-hidden="true" />
+    <main className="contenedor">
+      <div className="tarjeta">
+        <header className="cabecera">
+          <div className="cabecera-icono">
+            <FiCheckSquare className="icono-lg" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Mis Tareas
-            </h1>
-            <p className="text-sm text-slate-500">
-              Organiza tus pendientes diarios
-            </p>
+            <h1 className="titulo">Mis Tareas</h1>
+            <p className="subtitulo">Organiza tus pendientes diarios</p>
           </div>
         </header>
 
-        <form onSubmit={handleSubmit} className="mb-6">
-          <div className="flex flex-col gap-2 sm:flex-row">
+        <form onSubmit={handleSubmit} className="formulario">
+          <div className="formulario-fila">
             <input
               type="text"
               value={titulo}
@@ -77,31 +73,28 @@ export default function HomePage() {
               }}
               placeholder="Escribe una nueva tarea..."
               aria-label="Nueva tarea"
-              className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="campo-texto"
             />
-            <button
-              type="submit"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 font-medium text-white shadow-xs transition hover:bg-indigo-700 active:scale-[0.99]"
-            >
-              <FiPlus className="h-5 w-5" aria-hidden="true" />
+            <button type="submit" className="btn btn-primario">
+              <FiPlus className="icono-md" aria-hidden="true" />
               <span>Agregar</span>
             </button>
           </div>
           {error && (
-            <p className="mt-2 text-sm text-rose-600" role="alert">
+            <p className="mensaje-error" role="alert">
               {error}
             </p>
           )}
         </form>
 
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <p className="text-sm font-medium text-slate-600">
+        <div className="barra-herramientas">
+          <p className="contador">
             {pendientes} pendientes de {total}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="barra-acciones">
             <div
-              className="inline-flex rounded-xl bg-slate-100 p-1"
+              className="filtros"
               role="group"
               aria-label="Filtrar tareas"
             >
@@ -112,11 +105,7 @@ export default function HomePage() {
                     key={item.id}
                     type="button"
                     onClick={() => setFiltro(item.id)}
-                    className={`cursor-pointer rounded-lg px-3 py-1 text-xs font-medium transition sm:text-sm ${
-                      activo
-                        ? "bg-white text-indigo-600 shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
-                    }`}
+                    className={`filtro-btn ${activo ? "filtro-activo" : ""}`}
                   >
                     {item.etiqueta}
                   </button>
@@ -128,28 +117,26 @@ export default function HomePage() {
               type="button"
               onClick={borrarCompletadas}
               disabled={completadas === 0}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-transparent disabled:hover:text-slate-600 sm:text-sm"
+              className="btn btn-peligro"
             >
-              <FiTrash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <FiTrash2 className="icono-xs" aria-hidden="true" />
               <span>Borrar completadas</span>
             </button>
           </div>
         </div>
 
         {!cargado ? (
-          <p className="py-10 text-center text-sm text-slate-400">
-            Cargando tareas...
-          </p>
+          <p className="texto-cargando">Cargando tareas...</p>
         ) : tareasFiltradas.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-10 text-center">
-            <p className="text-sm text-slate-500">
+          <div className="estado-vacio">
+            <p>
               {total === 0
                 ? "Todavía no hay tareas. ¡Agrega la primera arriba!"
                 : "No hay tareas en esta vista."}
             </p>
           </div>
         ) : (
-          <ul className="space-y-2.5">
+          <ul className="lista-tareas">
             {tareasFiltradas.map((tarea) => (
               <TareaItem
                 key={tarea.id}
